@@ -24,4 +24,4 @@ multipass start devops-vm
 
 # Stergere completa (la finalul proiectului)
 
-multipass delete devops-vm && multipass purge 
+multipass delete devops-vm && multipass purge
