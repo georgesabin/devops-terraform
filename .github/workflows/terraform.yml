@@ -1,0 +1,29 @@
+name: Terraform LocalStack CI
+on:
+  push:
+    branches: [main, master]
+
+jobs:
+  deploy-mock-infra:
+    runs-on: ubuntu-latest
+
+    services:
+      localstack:
+        image: localstack/localstack:latest
+        ports:
+          - 4566:4566
+        env:
+          SERVICES: ec2,s3,iam
+
+    steps:
+      - name: Checkout repository
+      - uses: actions/checkout@v1
+
+      - name: Install Terraform
+        uses: hashicorp/setup-terraform@v4
+
+      - name: Terraform apply
+        run: |
+          terraform init
+          terraform plan
+          terraform apply -auto-approve
