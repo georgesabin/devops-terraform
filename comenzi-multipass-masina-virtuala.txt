@@ -1,0 +1,27 @@
+# Creare masina virtuala Ubuntu (echivalentul EC2)
+
+multipass exec devops-vm -- bash -c "echo '$(cat ~/.ssh/id_ed25519.pub)' >> /home/ubuntu/.ssh/authorized_keys"
+
+# Configurarea cheii SSH (ca sa lucrez identic ca pe EC2)
+
+multipass exec devops-vm -- bash -c "echo '$(cat ~/.ssh/id_ed25519.pub)' >> /home/ubuntu/.ssh/authorized_keys"
+
+# Aflarea IP-ului masinii virtuale
+
+multipass info devops-vm (linia IPv4)
+
+# Conectare prin SSH la masina virtuala
+
+ssh ubuntu@<IP-UL-IPV4-DIN-MULTIPASS>
+
+# Oprire VM (cand nu lucrez, ca sa nu consume RAM)
+
+multipass stop devops-vm
+
+# Pornire VM (cand reiau proiectul)
+
+multipass start devops-vm
+
+# Stergere completa (la finalul proiectului)
+
+multipass delete devops-vm && multipass purge
